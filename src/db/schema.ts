@@ -19,6 +19,8 @@ export const menuItems = sqliteTable('menu_items', {
   name: text('name').notNull(),
   description: text('description').notNull().default(''),
   priceRupees: integer('price_rupees'),
+  jainPriceRupees: integer('jain_price_rupees'),
+  archived: integer('archived', { mode: 'boolean' }),
   jain: integer('jain', { mode: 'boolean' }).notNull().default(false),
   greatestHit: integer('greatest_hit', { mode: 'boolean' }).notNull().default(false),
   imageUrl: text('image_url').notNull().default(''),

@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         ...seo.links,
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Karla:wght@400..800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Halant:wght@700&family=Mukta:wght@400;600;700&display=swap',
         },
         { rel: 'stylesheet', href: appCss },
       ],
@@ -37,7 +37,7 @@ function RootDocument({ children }: { children: ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen bg-cream text-ink antialiased">
+      <body className="antialiased">
         {children}
         <Scripts />
       </body>

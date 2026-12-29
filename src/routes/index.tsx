@@ -1,112 +1,148 @@
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowRight } from 'lucide-react'
-import { WhatsAppButton, buttonBase, outlineButton } from '@/components/buttons'
-import { DeliveryBlock } from '@/components/delivery-block'
-import { Picture } from '@/components/picture'
+import { OrderActions, DeliveryBlock } from '@/components/delivery-block'
+import { GOKHALE_LISTING, ShopCard } from '@/components/shop-card'
 import { Price } from '@/components/price'
-import { ShopCard } from '@/components/shop-card'
 import { useSite } from '@/lib/site'
-import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/')({ component: Home })
 
-const HERO = 'https://files.monstarx.app/u9oloanbc0/public/images/hero-dadar-street.webp'
-
 function Home() {
-  const { categories, greatestHits, shops } = useSite()
-
+  const { greatestHits, shops, contact } = useSite()
+  const order = ['samosa-toast', 'paneer-cheese-grill-sandwich', 'chilly-cheese-toast', 'cheese-garlic-bread']
+  const picks = [...greatestHits].sort(
+    (a, b) =>
+      (order.includes(a.id) ? order.indexOf(a.id) : 4) - (order.includes(b.id) ? order.indexOf(b.id) : 4),
+  )
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 pt-12 pb-14 text-center sm:px-6">
-        <h1 className="mx-auto max-w-3xl font-display text-4xl leading-tight text-brick sm:text-6xl">
-          Pull up a chair. What will you have?
-        </h1>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted">
-          Sandwiches, grills, frankies, pizzas and juices, made just how you like them.
-        </p>
-        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-          <Link to="/menu" className={cn(buttonBase, outlineButton)}>
-            See the menu
-          </Link>
-          <WhatsAppButton />
+      <section className="hero home-hero">
+        <div className="wrap home-intro">
+          <h1>
+            Pull up a chair.
+            <br />
+            What will you have?
+          </h1>
+          <img
+            className="mobile-sandwich"
+            src="/art/sandwich-mobile.svg"
+            alt="Balu’s grilled sandwich on the counter in Dadar"
+          />
+          <p className="veg-intro">
+            <img src="/art/pure-veg.svg" alt="Pure veg" />{' '}
+            <span>Sandwiches, pizzas, frankies and more. In Dadar since 1990.</span>
+          </p>
+          <OrderActions />
         </div>
-        <Picture
-          src={HERO}
-          alt="Sketch of a Dadar street with a sandwich stall, customers, a taxi and an old cinema"
-          eager
-          className="mt-10 aspect-video"
+        <img
+          className="street"
+          src="/art/sandwich-street.svg"
+          alt="A veg cheese grill and green chutney, with Balu’s shop and Siddhivinayak temple behind the counter"
+          fetchPriority="high"
         />
       </section>
-
-      <section aria-labelledby="hits-title" className="border-y-2 border-ink bg-mustard/25">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-          <h2 id="hits-title" className="font-display text-3xl text-brick sm:text-4xl">
-            Balu&rsquo;s greatest hits
-          </h2>
-          <p className="mt-3 text-lg text-muted">
-            The Dadar favourites that have kept people coming back since 1990.
+      <section className="cream">
+        <div className="wrap section">
+          <div className="section-title">
+            <h2>Passing by? Stop for a bite.</h2>
+            <Link className="button dark" to="/find-us">
+              Find us
+            </Link>
+          </div>
+          <p className="lead intro-copy">
+            Friends, colleagues, brothers, sisters, dads with kids: everyone comes hungry. Sit down at Gokhale
+            Road, or grab a bite at Kamgar Stadium or Dadar East. All three are open{' '}
+            {contact.hours.toLowerCase()}.
           </p>
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
-            {greatestHits.map((item) => (
-              <li key={item.id} className="min-w-0 rounded-3xl border border-line bg-paper p-4 shadow-sm">
-                <Picture src={item.imageUrl} alt={item.name} />
-                <h3 className="mt-4 font-display text-xl">{item.name}</h3>
-                <p className="mt-2 text-muted">{item.description}</p>
-                <p className="mt-3">
-                  <Price rupees={item.priceRupees} />
-                </p>
-              </li>
+          <div className="shops">
+            {shops.map((shop) => (
+              <ShopCard shop={shop} key={shop.id} />
             ))}
-          </ul>
+          </div>
         </div>
       </section>
-
-      <section aria-labelledby="feel-title" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-        <h2 id="feel-title" className="font-display text-3xl text-brick sm:text-4xl">
-          What do you feel like?
-        </h2>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((category) => (
-            <li key={category.id} className="flex min-w-0 flex-col rounded-3xl border border-line bg-paper p-4 shadow-sm">
-              <Picture src={category.imageUrl} alt={category.name} />
-              <h3 className="mt-4 font-display text-xl">{category.name}</h3>
-              <p className="mt-2 text-muted">{category.blurb}</p>
-              <ul className="mt-3 divide-y divide-dashed divide-line">
-                {category.items.slice(0, 4).map((item) => (
-                  <li key={item.id} className="py-2 font-bold">
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
-              {category.items.length > 4 ? (
-                <p className="text-sm text-muted">plus {category.items.length - 4} more</p>
-              ) : null}
-              <Link
-                to="/menu"
-                hash={category.id}
-                className="mt-auto inline-flex min-h-11 items-center gap-2 pt-3 font-extrabold text-brick hover:underline"
-              >
-                See all {category.name.toLowerCase()}
-                <ArrowRight className="size-4 shrink-0" aria-hidden />
+      {picks.length > 0 && (
+        <section className="paper">
+          <div className="wrap section">
+            <div className="section-title">
+              <h2>Not sure what to have? Start here.</h2>
+              <Link className="button dark" to="/menu">
+                See the full menu
               </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section aria-labelledby="shops-title" className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
-        <h2 id="shops-title" className="font-display text-3xl text-brick sm:text-4xl">
-          Pass by, say hello, get a sandwich
-        </h2>
-        <p className="mt-3 text-lg text-muted">Three shops in Dadar, open every day from morning to night.</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {shops.map((shop) => (
-            <ShopCard key={shop.id} shop={shop} />
-          ))}
+            </div>
+            <ul className="picks">
+              {picks.map((item) => (
+                <li key={item.id}>
+                  <Link to="/menu" hash={item.categoryId}>
+                    <div className="food-frame">
+                      <img
+                        src={item.imageUrl || '/art/logo.svg'}
+                        className={item.imageUrl ? '' : 'brand-print'}
+                        alt=""
+                        loading="lazy"
+                      />
+                    </div>
+                    <h3>{item.name}</h3>
+                    <Price rupees={item.priceRupees} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+      <section className="orange">
+        <img className="border-art" src="/art/dadar-border.svg" alt="" loading="lazy" />
+        <div className="wrap section two">
+          <figure className="print">
+            <img src="/art/first-stall.svg" alt="Balu’s first pavement stall" loading="lazy" />
+          </figure>
+          <div>
+            <h2>It started with one stall on a Dadar pavement.</h2>
+            <p className="lead">
+              Balasaheb Gaikwad came to Mumbai in 1990, learned sandwiches at a food stall, and opened his
+              own. People kept coming back, and they brought their friends. He still makes the green chutney
+              himself.
+            </p>
+            <Link className="button dark below" to="/our-story">
+              Read our story
+            </Link>
+          </div>
         </div>
       </section>
-
-      <DeliveryBlock />
+      <section className="yellow">
+        <div className="wrap section two">
+          <div>
+            <h2>Bringing the whole gang? We feed 50 or more.</h2>
+            <p className="lead">
+              Birthdays, kitty parties and weddings, with the whole menu to choose from. Just give us five
+              days’ notice.
+            </p>
+            <Link className="button dark below" to="/party-orders">
+              Plan a party order
+            </Link>
+          </div>
+          <img className="art" src="/art/party-sandwich.svg" alt="" loading="lazy" />
+        </div>
+      </section>
+      <section className="paper">
+        <div className="wrap section review-section">
+          <div>
+            <h2>What people say on Google</h2>
+            <a className="button dark below" href={GOKHALE_LISTING}>
+              Read reviews on Google
+            </a>
+          </div>
+          <div className="rating">
+            <b>
+              4.3 <span aria-hidden="true">★</span>
+              <span className="sr-only"> out of five stars</span>
+            </b>
+            <p>729 Google reviews</p>
+            <small>25 December 2026</small>
+          </div>
+        </div>
+      </section>
+      <DeliveryBlock page="home" />
     </>
   )
 }

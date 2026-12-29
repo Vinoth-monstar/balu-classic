@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DownloadMenuRouteImport } from './routes/download-menu'
 import { Route as FindUsRouteImport } from './routes/find-us'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as MenuRouteImport } from './routes/menu'
@@ -23,6 +24,11 @@ import { Route as ApiFilesSplatRouteImport } from './routes/api/files.$'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DownloadMenuRoute = DownloadMenuRouteImport.update({
+  id: '/download-menu',
+  path: '/download-menu',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FindUsRoute = FindUsRouteImport.update({
@@ -73,6 +79,7 @@ const ApiFilesSplatRoute = ApiFilesSplatRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/download-menu': typeof DownloadMenuRoute
   '/find-us': typeof FindUsRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
@@ -85,6 +92,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/download-menu': typeof DownloadMenuRoute
   '/find-us': typeof FindUsRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
@@ -98,6 +106,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/download-menu': typeof DownloadMenuRoute
   '/find-us': typeof FindUsRoute
   '/llms.txt': typeof LlmsDottxtRoute
   '/menu': typeof MenuRoute
@@ -112,6 +121,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/download-menu'
     | '/find-us'
     | '/llms.txt'
     | '/menu'
@@ -124,6 +134,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/download-menu'
     | '/find-us'
     | '/llms.txt'
     | '/menu'
@@ -136,6 +147,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/download-menu'
     | '/find-us'
     | '/llms.txt'
     | '/menu'
@@ -149,6 +161,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DownloadMenuRoute: typeof DownloadMenuRoute
   FindUsRoute: typeof FindUsRoute
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   MenuRoute: typeof MenuRoute
@@ -167,6 +180,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/download-menu': {
+      id: '/download-menu'
+      path: '/download-menu'
+      fullPath: '/download-menu'
+      preLoaderRoute: typeof DownloadMenuRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/find-us': {
@@ -237,6 +257,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DownloadMenuRoute: DownloadMenuRoute,
   FindUsRoute: FindUsRoute,
   LlmsDottxtRoute: LlmsDottxtRoute,
   MenuRoute: MenuRoute,

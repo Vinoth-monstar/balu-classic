@@ -1,80 +1,128 @@
-import { Link, createFileRoute } from '@tanstack/react-router'
-import { DeliveryBlock } from '@/components/delivery-block'
-import { Picture } from '@/components/picture'
-import { Price } from '@/components/price'
+import { useState } from 'react'
+import { createFileRoute } from '@tanstack/react-router'
+import { DeliveryBlock, OrderActions } from '@/components/delivery-block'
 import { useSite } from '@/lib/site'
 
 export const Route = createFileRoute('/menu')({ component: MenuPage })
+type Category = ReturnType<typeof useSite>['categories'][number]
+
+function MenuSection({ category }: { category: Category }) {
+  const hasJain = category.items.some((item) => item.jainPriceRupees !== null || item.jain)
+  return (
+    <details className="menu-category" id={category.id} open>
+      <summary>
+        <h2>{category.name}</h2>
+        {category.imageUrl && <img src={category.imageUrl} alt="" loading="lazy" />}
+        <span className="disclosure" aria-hidden="true" />
+      </summary>
+      {category.blurb && <p className="menu-note">{category.blurb}</p>}
+      <table>
+        <caption className="sr-only">{category.name} prices in rupees</caption>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="sr-only">Dish</span>
+            </th>
+            <th scope="col">Price</th>
+            {hasJain && <th scope="col">Jain</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {category.items.map((item) => (
+            <tr key={item.id}>
+              <th scope="row">{item.name}</th>
+              <td>{item.priceRupees === null ? 'Ask' : `₹${item.priceRupees}`}</td>
+              {hasJain && (
+                <td>
+                  {item.jainPriceRupees !== null ? `₹${item.jainPriceRupees}` : item.jain ? 'Ask' : '—'}
+                </td>
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  )
+}
 
 function MenuPage() {
   const { categories } = useSite()
-
+  const [jainOnly, setJainOnly] = useState(false)
+  const visible = jainOnly
+    ? categories
+        .map((category) => ({
+          ...category,
+          items: category.items.filter((item) => item.jainPriceRupees !== null || item.jain),
+        }))
+        .filter((category) => category.items.length)
+    : categories
+  const middle = Math.ceil(visible.length / 2)
   return (
     <>
-      <div className="mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6">
-        <h1 className="font-display text-4xl text-brick sm:text-5xl">What do you feel like?</h1>
-        <p className="mt-4 max-w-2xl text-lg text-muted">
-          Sandwiches, grills, frankies, pizzas, juices and hot drinks, all pure veg. Most sandwiches, grills,
-          pizzas and frankies can be made Jain, so just ask when you order.
-        </p>
-
-        <nav aria-label="Menu sections" className="mt-6 flex flex-wrap gap-2">
-          {categories.map((category) => (
-            <Link
-              key={category.id}
-              to="/menu"
-              hash={category.id}
-              className="inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-paper px-4 text-sm font-bold text-ink hover:bg-mustard"
-            >
-              {category.name}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="mt-10 space-y-8">
-          {categories.map((category) => (
-            <section
-              key={category.id}
-              id={category.id}
-              aria-labelledby={`${category.id}-title`}
-              className="grid scroll-mt-24 gap-6 rounded-3xl border border-line bg-paper p-4 shadow-sm sm:p-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"
-            >
-              <div className="min-w-0">
-                <Picture src={category.imageUrl} alt={category.name} />
-              </div>
-              <div className="min-w-0">
-                <h2 id={`${category.id}-title`} className="font-display text-2xl text-brick sm:text-3xl">
-                  {category.name}
-                </h2>
-                <p className="mt-2 text-muted">{category.blurb}</p>
-                <ul className="mt-4 divide-y divide-dashed divide-line">
-                  {category.items.map((item) => (
-                    <li key={item.id} className="flex items-start justify-between gap-4 py-3">
-                      <div className="min-w-0 break-words">
-                        <h3 className="text-lg font-bold">
-                          {item.name}
-                          {item.jain ? (
-                            <span className="ml-2 rounded-full border border-leaf px-2 py-0.5 text-xs font-extrabold text-leaf">
-                              Jain
-                            </span>
-                          ) : null}
-                        </h3>
-                        {item.description ? <p className="mt-1 text-sm text-muted">{item.description}</p> : null}
-                      </div>
-                      <Price rupees={item.priceRupees} />
-                    </li>
-                  ))}
-                  {category.items.length === 0 ? (
-                    <li className="py-3 text-muted">Ask at the counter for today&rsquo;s choices.</li>
-                  ) : null}
-                </ul>
-              </div>
-            </section>
-          ))}
+      <section className="hero menu-hero">
+        <div className="wrap menu-intro two">
+          <div>
+            <h1>
+              Everything we make,
+              <br />
+              all pure veg.
+            </h1>
+            <p className="lead">
+              Order one each, or a few to share. Pure veg, with the same prices at all three shops.
+            </p>
+            <p className="menu-terms">
+              Prices for shop and direct orders. Free delivery on orders of ₹100 or more.
+            </p>
+            <p className="veg-line">
+              <img src="/art/pure-veg.svg" alt="Pure veg" />
+              Most sandwiches, grills, pizzas and frankies can be made Jain.
+            </p>
+            <a href="/download-menu" className="button outline below" download="Balus-Classic-menu.pdf">
+              Download the menu (PDF)
+            </a>
+          </div>
+          <div>
+            <OrderActions platforms />
+            <p className="small">
+              WhatsApp opens with a message ready. Add your dishes and address, then send it.
+            </p>
+          </div>
         </div>
-      </div>
-
-      <DeliveryBlock />
+        <img
+          className="panorama"
+          src="/art/menu-counter.svg"
+          alt="Pizza, samosas, a frankie, a grilled sandwich, chutney, fries and juices on the counter"
+        />
+      </section>
+      <section className="paper">
+        <div className="wrap menu-content">
+          <div className="chips">
+            <label>
+              <input type="checkbox" checked={jainOnly} onChange={(e) => setJainOnly(e.target.checked)} />
+              Show only Jain dishes
+            </label>
+            {visible.map((category) => (
+              <a
+                key={category.id}
+                href={`#${category.id}`}
+                onClick={() => document.getElementById(category.id)?.setAttribute('open', '')}
+              >
+                {category.name}
+              </a>
+            ))}
+          </div>
+          <div className="menu-board">
+            {[visible.slice(0, middle), visible.slice(middle)].map((column, index) => (
+              <div key={index}>
+                {column.map((category) => (
+                  <MenuSection key={category.id} category={category} />
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <DeliveryBlock page="menu" />
     </>
   )
 }
