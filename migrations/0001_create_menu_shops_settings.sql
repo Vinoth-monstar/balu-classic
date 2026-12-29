@@ -73,4 +73,4 @@ INSERT OR IGNORE INTO site_settings (id, value) VALUES
  ('whatsapp', '93228 66652'),
  ('hours', 'Every day, 11 am to 11.30 pm'),
  ('fssai_number', ''),
- ('party_advance', '')
+ ('party_advance', '');
