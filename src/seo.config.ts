@@ -56,6 +56,9 @@ export const seo: SeoConfig = {
       "path": "/"
     },
     {
+      "path": "/download-menu"
+    },
+    {
       "path": "/find-us",
       "title": "Find us",
       "description": "Addresses, hours, phone numbers and directions for Balu's Classic on Gokhale Road, at Kamgar Stadium and in Dadar East."
@@ -87,6 +90,7 @@ export const seo: SeoConfig = {
   ],
   "paths": [
     "/",
+    "/download-menu",
     "/find-us",
     "/llms.txt",
     "/menu",
