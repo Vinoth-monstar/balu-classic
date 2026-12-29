@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "balu-s-classic-website",
+  "compatibility_date": "2025-09-02",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "main": "@tanstack/react-start/server-entry",
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "balu-s-classic-website-db",
+      "database_id": "b27f0ecd-884c-4330-a19a-1bbbac18d9f4",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
