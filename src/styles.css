@@ -221,9 +221,7 @@ input {
   gap: 16px;
 }
 .brand span {
-  padding: 10px 16px;
-  border-radius: 10px;
-  background: white;
+  padding: 10px 0;
 }
 .brand img {
   width: 112px;
@@ -260,7 +258,7 @@ input {
 .home-intro {
   position: relative;
   z-index: 1;
-  padding-top: 24px;
+  padding-top: 68px;
   pointer-events: none;
 }
 .home-intro a {
@@ -513,8 +511,8 @@ input {
   accent-color: var(--yellow);
 }
 .menu-board {
-  background: var(--ink);
-  color: white;
+  background: var(--yellow);
+  color: var(--ink);
   border: 14px solid var(--orange);
   border-radius: 6px;
   padding: clamp(22px, 4vw, 52px);
@@ -531,7 +529,7 @@ input {
   align-items: center;
   gap: 12px;
   min-height: 74px;
-  border-bottom: 2px solid var(--orange);
+  border-bottom: 2px solid var(--red);
   cursor: pointer;
 }
 summary::-webkit-details-marker {
@@ -539,7 +537,6 @@ summary::-webkit-details-marker {
 }
 .menu-category h2 {
   margin-right: auto;
-  color: var(--yellow);
   font-size: 26px;
 }
 .menu-category summary img {
@@ -551,7 +548,6 @@ summary::-webkit-details-marker {
   font:
     600 22px/1 Mukta,
     sans-serif;
-  color: var(--yellow);
 }
 .disclosure::after {
   content: '+';
@@ -575,11 +571,10 @@ details[open] .disclosure::after {
   font-weight: 400;
 }
 .menu-category thead {
-  color: #e3c9a4;
   font-size: 16px;
 }
 .menu-category tbody tr {
-  border-bottom: 1px solid #654333;
+  border-bottom: 1px solid rgb(58 30 18 / 28%);
 }
 .menu-category tbody th {
   text-align: left;
@@ -590,7 +585,6 @@ details[open] .disclosure::after {
   white-space: nowrap;
 }
 .menu-category td:nth-child(2) {
-  color: var(--yellow);
   font-weight: 700;
 }
 .party-hero {
@@ -749,13 +743,13 @@ details[open] .disclosure::after {
     width: 98px;
   }
   .brand span {
-    padding: 8px 12px;
+    padding: 8px 0;
   }
   h1 {
     font-size: 46px;
   }
   .home-intro {
-    padding-top: 22px;
+    padding-top: 44px;
     padding-bottom: 26px;
   }
   .home-intro h1,
